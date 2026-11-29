@@ -265,3 +265,123 @@ body {
 #keyboard-shortcuts-group {
   padding: 22px 32px;
 }
+
+/* ════════════════════════════════════════════════════════════
+   모바일 (Firefox Android 등) — 768px 이하
+   - 왼쪽 사이드바 → 상단 가로 스크롤 탭 바 (화면 위에 고정)
+   - 여백·글씨 크기 축소, 넓은 요소는 카드 안에서 가로 스크롤
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  body,
+  #app {
+    height: 100dvh;
+  }
+  #app {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid #e5e7eb;
+    scroll-padding: 0 12px;
+  }
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  .sidebar-brand,
+  .sidebar-footer {
+    display: none !important;
+  }
+  .nav-item {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 8px 14px;
+    font-size: 13px;
+    gap: 6px;
+    white-space: nowrap;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+  }
+  .nav-item.active {
+    border-color: #bae6fd;
+  }
+
+  .top-header {
+    padding: 16px 16px 10px;
+  }
+  .top-header h1 {
+    font-size: 22px;
+    letter-spacing: -0.5px;
+  }
+  .content-panel {
+    padding: 0 10px 32px;
+  }
+
+  .dashboard-card {
+    max-width: none;
+    overflow-x: auto;
+  }
+  .card-header {
+    padding: 18px 16px 14px;
+  }
+  .card-header h2 {
+    font-size: 17px;
+  }
+  .card-header p {
+    font-size: 13px;
+  }
+  .list-container,
+  .setting-container,
+  .options-checkbox-group {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 20px;
+  }
+  .list-container {
+    min-height: 120px;
+    max-height: none;
+  }
+  .backup-footer {
+    padding: 16px;
+  }
+  .backup-footer button {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  .ext-dogcon-section-title {
+    padding: 10px 16px;
+  }
+  .ext-dogcon-sc-row {
+    flex-wrap: wrap;
+  }
+
+  /* 인라인으로 고정 폭을 준 입력칸/팝업이 화면을 넘지 않게 */
+  .dashboard-card input[type="text"],
+  .dashboard-card select {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #ext-dashboard-memo-edit-popup > div,
+  #ext-dashboard-keyword-edit-popup > div {
+    width: calc(100vw - 32px) !important;
+    max-width: 360px;
+    box-sizing: border-box;
+  }
+}
+
+/* 터치 전용 기기(휴대폰·태블릿)에서는 키보드 단축키 메뉴 숨김
+   — 화면 폭이 아니라 입력 방식으로 판단해서, 데스크톱에서 창을 좁혀도 보인다 */
+@media (hover: none) and (pointer: coarse) {
+  .desktop-only {
+    display: none !important;
+  }
+}

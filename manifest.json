@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "개드립 Plus +",
-  "version": "1.18.1",
+  "version": "1.21",
   "description": "개드립(dogdrip.net) 전용 편의성 확장프로그램. 개드립콘 절약 모드, 테마 전환 및 키워드/사용자 기반 게시물·댓글 차단, 개드립 클리너 기능을 제공합니다.",
   "icons": {
     "16": "img/icon-16.png",
@@ -20,6 +20,12 @@
       "js": ["/js/bundle.js"],
       "css": ["/css/app.css", "/css/global.css"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.dogdrip.net/*"],
+      "js": ["/js/report-autofill-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "web_accessible_resources": [
@@ -27,7 +33,10 @@
       "resources": ["css/app.css", "assets/fonts/*"],
       "matches": ["*://*.dogdrip.net/*"]
     },
-    { "resources": ["update.txt"], "matches": ["chrome-extension://*/*"] }
+    {
+      "resources": ["update.txt"],
+      "matches": ["chrome-extension://*/*"]
+    }
   ],
   "action": {
     "default_popup": "/page/dogdrip.html"

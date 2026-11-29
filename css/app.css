@@ -1021,13 +1021,16 @@ html.ext-legacy-toolbar #ext-quick-panel {
 }
 
 @media (max-width: 1050px) {
+  /* 좁은 화면(모바일 포함)에서도 세로로 쌓는다.
+     가로로 두면 버튼이 많을 때 화면 왼쪽 밖으로 잘린다 (Firefox 모바일). */
   #ext-quick-panel {
-    flex-direction: row;
-    right: 16px;
+    flex-direction: column;
+    right: 12px;
     left: auto;
     transform: none;
     bottom: calc(80px + 1rem);
-    align-items: center;
+    align-items: flex-end;
+    gap: 6px;
   }
 
   /* 좁은 화면에선 pill 확장 없이 아이콘만 */
@@ -2404,13 +2407,16 @@ html.ext-legacy-toolbar #ext-quick-panel {
 }
 
 @media (max-width: 1050px) {
+  /* 좁은 화면(모바일 포함)에서도 세로로 쌓는다.
+     가로로 두면 버튼이 많을 때 화면 왼쪽 밖으로 잘린다 (Firefox 모바일). */
   #ext-quick-panel {
-    flex-direction: row;
-    right: 16px;
+    flex-direction: column;
+    right: 12px;
     left: auto;
     transform: none;
     bottom: calc(80px + 1rem);
-    align-items: center;
+    align-items: flex-end;
+    gap: 6px;
   }
 
   /* 좁은 화면에선 pill 확장 없이 아이콘만 */
@@ -2844,4 +2850,45 @@ html.ext-dark-mode .ext-keyword-ctxmenu-item,
 }
 html.ext-sticky-navbar main#main {
   padding-top: 61px !important;
+}
+
+/* 게시판 목록: 작성자 영역을 오른쪽 끝에 고정하고 오버레이(a.overlay-fill) 위로 올림
+   (오버레이는 filter.ts의 moveListOverlayToFront()가 li 맨 앞으로 옮김) */
+li.webzine[data-ext-list-processed] .list-meta > .flex-right {
+  position: absolute;
+  right: 0;
+}
+
+/* 메인 페이지(.eq) 다크모드 링크 색상
+   게시판 페이지는 .ed a 규칙이 처리하지만, 메인 페이지 목록은 .eq 구조라 라이트모드 색이 남아
+   어두운 배경에 진회색 제목이 묻혔다. 게시판 제목 링크(a.eq.link, 파란색)와 .ed 안의 링크는 제외. */
+body.color_scheme_dark .eq.background-color-content a:not(.link):not(.ed a) {
+  color: #d3d3d3 !important;
+}
+body.color_scheme_dark .eq.background-color-content a:not(.link):not(.ed a):visited {
+  color: #9a9a9a !important;
+}
+
+/* 공지(.badge-notice) / 인기(.badge-label) 뱃지 가독성
+   사이트 기본값은 반투명이라 배경이 비쳐 라이트·다크 모두 흰 글자와 대비가 약했다.
+   불투명 색으로 바꾸고 글자 대비 4.5:1 이상으로 맞춤. 사이트 CSS 보다 우선하도록 body 를 붙임 */
+body .badge-notice {
+  background-color: #64748b !important;
+  border: 1px solid #475569 !important;
+  color: #ffffff !important;
+}
+body .badge-label {
+  background-color: #2e4361 !important;
+  border: 1px solid #1e2f47 !important;
+  color: #ffffff !important;
+}
+body.color_scheme_dark .badge-notice {
+  background-color: #71717a !important;
+  border: 1px solid #a1a1aa !important;
+  color: #ffffff !important;
+}
+body.color_scheme_dark .badge-label {
+  background-color: #3d6299 !important;
+  border: 1px solid #7da2d6 !important;
+  color: #ffffff !important;
 }

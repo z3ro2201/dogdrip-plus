@@ -1,0 +1,24 @@
+@font-face {
+  font-family: '나눔바른고딕';
+  src: local('나눔바른고딕'), local('나눔바른고딕 '), local('NanumBarunGothic'), local('NanumBarunGothic '), url(./NanumBarunGothic.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: '나눔바른고딕';
+  src: local('나눔바른고딕'), local('나눔바른고딕 '), local('NanumBarunGothic'), local('NanumBarunGothic '), url(./NanumBarunGothicBold.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 700;
+}
+@font-face {
+  font-family: '나눔바른고딕';
+  src: local('나눔바른고딕'), local('나눔바른고딕 '), local('NanumBarunGothic'), local('NanumBarunGothic '), url(./NanumBarunGothicLight.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 300;
+}
+@font-face {
+  font-family: '나눔바른고딕';
+  src: local('나눔바른고딕'), local('나눔바른고딕 '), local('NanumBarunGothic'), local('NanumBarunGothic '), url(./NanumBarunGothicUltraLight.woff2) format('woff2');
+  font-display: swap;
+  font-weight: 200;
+}

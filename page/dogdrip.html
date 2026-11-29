@@ -2,6 +2,17 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <style>
+      .popup-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+      .popup-tab {
+        flex: 1; padding: 9px 0; border: 1px solid var(--border-color, #e2e8f0); border-radius: 999px;
+        background: #fff; color: #475569; font-size: 13px; font-weight: 700; cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+      .popup-tab:hover { background: #f1f5f9; }
+      .popup-tab.active { background: var(--md-primary, #2563eb); border-color: var(--md-primary, #2563eb); color: #fff; }
+      .popup-tab-panel[hidden] { display: none; }
+    </style>
     <link rel="stylesheet" href="/css/global.css" />
     <link rel="stylesheet" href="/css/control_panel.css" />
   </head>
@@ -46,6 +57,12 @@
       >
     </div>
 
+    <div class="popup-tabs" role="tablist">
+      <button type="button" class="popup-tab active" data-tab="env" role="tab">환경설정</button>
+      <button type="button" class="popup-tab" data-tab="main" role="tab">메인화면설정</button>
+    </div>
+
+    <div class="popup-tab-panel" id="tab-env">
     <div class="ui-card">
       <h3>🍪 사이트 환경 설정</h3>
 
@@ -102,6 +119,10 @@
           <span>상단 네비게이션 따라가기</span>
           <input type="checkbox" id="sticky-navbar-cb" />
         </label>
+      </div>
+      <div class="section-group">
+        <p class="section-title">화면 글꼴</p>
+        <div id="popup-screen-font"></div>
       </div>
       <div class="section-group">
         <p class="section-title">본문 넓이 설정 (기본: 960px)</p>
@@ -273,56 +294,37 @@
         내가 쓴 글/댓글을 한 번에 삭제합니다. 개드립 탭에서 실행하세요.
         <b style="color: #ef4444">삭제된 항목은 복구할 수 없습니다.</b>
       </p>
-      <div style="display: flex; gap: 8px">
-        <button
-          id="cleaner-doc-btn"
-          style="
-            flex: 1;
-            padding: 10px;
-            background: #fee2e2;
-            color: #b91c1c;
-            border: 1px solid #fca5a5;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-          "
-        >
-          📄 작성글 삭제
-        </button>
-        <button
-          id="cleaner-comment-btn"
-          style="
-            flex: 1;
-            padding: 10px;
-            background: #fee2e2;
-            color: #b91c1c;
-            border: 1px solid #fca5a5;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-          "
-        >
-          💬 작성댓글 삭제
-        </button>
+      <div style="margin:8px 0 10px;padding:10px;border:1px solid #e2e8f0;border-radius:8px;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:7px;">삭제 범위</div>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;margin-bottom:7px;">
+          <input type="radio" name="cleaner-scope" value="all" checked />
+          <span>🌐 전체 게시판</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;">
+          <input type="radio" name="cleaner-scope" value="selected" />
+          <span>🎯 Options에서 선택한 게시판</span>
+        </label>
+        <div id="cleaner-selected-summary" style="font-size:11px;color:#64748b;margin:7px 0 0 23px;line-height:1.45;">선택 게시판 정보를 불러오는 중...</div>
+      </div>
+      <div id="cleaner-mode-group" style="display:flex;flex-direction:column;gap:7px;margin:8px 0 10px;padding:10px;border:1px solid #e2e8f0;border-radius:8px;">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;">
+          <input type="radio" name="cleaner-mode" value="document" />
+          <span>📄 게시글만 삭제</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;">
+          <input type="radio" name="cleaner-mode" value="comment" />
+          <span>💬 댓글만 삭제</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;">
+          <input type="radio" name="cleaner-mode" value="both" />
+          <span>🧹 게시글 + 댓글 삭제</span>
+        </label>
       </div>
       <button
-        id="cleaner-both-btn"
-        style="
-          width: 100%;
-          margin-top: 8px;
-          padding: 10px;
-          background: #b91c1c;
-          color: #fff;
-          border: 1px solid #991b1b;
-          border-radius: 8px;
-          font-weight: 700;
-          font-size: 13px;
-          cursor: pointer;
-        "
+        id="cleaner-run-btn"
+        style="width:100%;padding:10px;background:#b91c1c;color:#fff;border:1px solid #991b1b;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;"
       >
-        🧹 글 + 댓글 모두 삭제
+        🧹 클리너 실행
       </button>
 
       <div style="margin-top: 10px">
@@ -349,6 +351,7 @@
           "
         />
       </div>
+      <button id="cleaner-board-settings-btn" type="button" style="margin-top:8px;width:100%;padding:7px;background:#fff;color:#475569;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;cursor:pointer;">⚙️ 삭제 대상 게시판 설정</button>
     </div>
     <div style="margin-top: 16px; text-align: center">
       <a
@@ -363,6 +366,18 @@
         "
         >🛠️ 차단 내역 조회 및 전체 설정 관리</a
       >
+    </div>
+
+    </div>
+
+    <div class="popup-tab-panel" id="tab-main" hidden>
+      <div class="ui-card">
+        <h3>🏠 메인 게시판 배치</h3>
+        <p style="font-size: 12px; color: #64748b; margin: 0 0 12px">
+          ①에서 메인에 보여줄 게시판을 체크하고, ②에서 칸을 끌어다 놓아 위치를 바꾸세요. 회색 칸은 고정입니다.
+        </p>
+        <div id="popup-main-board-editor"></div>
+      </div>
     </div>
 
     <script src="/js/popup.js"></script>

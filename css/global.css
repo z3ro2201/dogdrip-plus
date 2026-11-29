@@ -15,20 +15,41 @@
   --radius-pill: 9999px; /* 타원형 버튼 / 토글용 완전 원각 */
 }
 
-/* 🎛️ 부드러운 스크롤바 디자인 보정 */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* 🎛️ 스크롤바 — 라이트/다크 모두 눈에 띄는 색상
+   표준 scrollbar-color 를 쓴다 (Chrome 121+, Firefox 모두 지원, 상속됨).
+   Chrome 은 scrollbar-color 가 지정되면 ::-webkit-scrollbar 를 무시하므로,
+   webkit 규칙은 scrollbar-color 를 모르는 구형 브라우저용으로만 남긴다.
+   다크모드는 사이트가 body 에 붙이는 color_scheme_dark 기준 (문서 전체 스크롤바는 html 소속이라 :has 로 판단) */
+:root {
+  --ext-scroll-thumb: #64748b;
+  --ext-scroll-thumb-hover: #475569;
+  --ext-scroll-track: #e2e8f0;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+html:has(> body.color_scheme_dark) {
+  --ext-scroll-thumb: #a1a1aa;
+  --ext-scroll-thumb-hover: #d4d4d8;
+  --ext-scroll-track: #27272a;
 }
-::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 10px;
+html {
+  scrollbar-color: var(--ext-scroll-thumb) var(--ext-scroll-track);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ext-scroll-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ext-scroll-thumb);
+    border-radius: 10px;
+    border: 2px solid var(--ext-scroll-track);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ext-scroll-thumb-hover);
+  }
 }
 
 /* ==========================================
